@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="referrer" content="no-referrer">
+    <title>CARTHEON — Partners Ledger</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #fafaf7;
+            color: #0a0a0a;
+            min-height: 100vh;
+            font-size: 14px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== Header ===== */
+        .header {
+            background: #0a0a0a;
+            color: #fafaf7;
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #222;
+        }
+        .brand-mark {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            letter-spacing: 0.36em;
+            font-weight: 400;
+        }
+        .brand-sub {
+            font-size: 0.65rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: #888;
+            margin-top: 4px;
+        }
+        .settings-btn {
+            background: transparent;
+            border: 1px solid #444;
+            color: #fafaf7;
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+        .settings-btn:hover { background: #222; border-color: #888; }
+
+        /* ===== Main ===== */
+        .main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* ===== Summary cards ===== */
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: #fff;
+            border: 1px solid #ece9e0;
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .card .label {
+            font-size: 0.7rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #666;
+        }
+        .card .value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 400;
+            color: #0a0a0a;
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+        }
+        .card .value.even { color: #6aa87a; }
+        .card-settlement {
+            background: #0a0a0a;
+            color: #fafaf7;
+            border-color: #0a0a0a;
+        }
+        .card-settlement .label { color: #888; }
+        .card-settlement .value { color: #fafaf7; font-size: 1.3rem; }
+        .card-revenue {
+            background: #fbf7f0;
+            border-color: #e6dcc7;
+        }
+
+        /* ===== Entry form ===== */
+        section h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            color: #222;
+        }
+        .entry-form {
+            background: #fff;
+            border: 1px solid #ece9e0;
+            padding: 28px;
+            margin-bottom: 40px;
+        }
+        .entry-form form { display: flex; flex-direction: column; gap: 14px; }
+        .entry-form .row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 14px;
+        }
+        .entry-form label {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #555;
+        }
+        .entry-form label.flex-grow { grid-column: 1 / -1; }
+        .entry-form input, .entry-form select {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: #0a0a0a;
+            text-transform: none;
+            letter-spacing: normal;
+            padding: 11px 12px;
+            border: 1px solid #d7d3ca;
+            background: #fff;
+            transition: border-color 0.18s;
+        }
+        .entry-form input:focus, .entry-form select:focus {
+            outline: none;
+            border-color: #0a0a0a;
+        }
+        .entry-form button[type="submit"] {
+            margin-top: 8px;
+            align-self: flex-start;
+            background: #0a0a0a;
+            color: #fafaf7;
+            border: 1px solid #0a0a0a;
+            padding: 13px 28px;
+            font-size: 0.78rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .entry-form button[type="submit"]:hover { background: #333; }
+
+        /* ===== Entries list ===== */
+        .entries-list { display: flex; flex-direction: column; gap: 2px; }
+        .entry {
+            display: grid;
+            grid-template-columns: 100px 140px 150px 1fr 110px 36px;
+            gap: 14px;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #ece9e0;
+            padding: 14px 18px;
+            font-size: 0.92rem;
+            transition: background 0.15s;
+        }
+        .entry:hover { background: #fafaf4; }
+        .entry.revenue { border-left: 3px solid #c9a54c; }
+        .entry.contrib { border-left: 3px solid #0a0a0a; }
+        .entry-date { color: #777; font-variant-numeric: tabular-nums; font-size: 0.82rem; }
+        .entry-who { font-weight: 500; }
+        .entry-cat { color: #666; font-size: 0.85rem; }
+        .entry-desc { color: #333; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .entry-amount {
+            font-variant-numeric: tabular-nums;
+            font-weight: 500;
+            text-align: right;
+        }
+        .entry.revenue .entry-amount { color: #8a7028; }
+        .entry-del {
+            background: transparent;
+            border: none;
+            color: #bbb;
+            cursor: pointer;
+            font-size: 1.4rem;
+            line-height: 1;
+            padding: 0;
+            transition: color 0.15s;
+        }
+        .entry-del:hover { color: #b4261a; }
+
+        .empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+            font-style: italic;
+            background: #fff;
+            border: 1px dashed #ddd;
+        }
+
+        /* ===== Modal ===== */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+        }
+        .modal.hidden { display: none; }
+        .modal-card {
+            background: #fafaf7;
+            max-width: 460px;
+            width: 100%;
+            padding: 32px;
+            border: 1px solid #ece9e0;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+        .modal-card h4 {
+            font-size: 0.7rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #666;
+            margin: 20px 0 12px;
+        }
+        .modal-card label {
+            display: block;
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #555;
+            margin-bottom: 12px;
+        }
+        .modal-card label input {
+            display: block;
+            width: 100%;
+            margin-top: 6px;
+            padding: 11px 12px;
+            border: 1px solid #d7d3ca;
+            background: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: #0a0a0a;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+        .modal-card label input:focus { outline: none; border-color: #0a0a0a; }
+        .modal-card hr {
+            border: none;
+            border-top: 1px solid #ece9e0;
+            margin: 20px 0 0;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+        .modal-actions button {
+            flex: 1 1 auto;
+            padding: 11px 16px;
+            background: #0a0a0a;
+            color: #fafaf7;
+            border: 1px solid #0a0a0a;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .modal-actions button:hover { background: #333; }
+        .modal-actions button.secondary {
+            background: transparent;
+            color: #0a0a0a;
+            border-color: #d7d3ca;
+        }
+        .modal-actions button.secondary:hover { border-color: #0a0a0a; background: #fff; }
+        .modal-actions button.danger {
+            background: #b4261a;
+            border-color: #b4261a;
+        }
+        .modal-actions button.danger:hover { background: #8e1d13; }
+
+        /* ===== Footer ===== */
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 0.75rem;
+            padding: 30px 20px;
+        }
+
+        /* ===== Mobile ===== */
+        @media (max-width: 720px) {
+            .header { padding: 18px 20px; }
+            .brand-mark { font-size: 1.25rem; letter-spacing: 0.3em; }
+            .main { padding: 24px 14px 60px; }
+            .card .value { font-size: 1.5rem; }
+            .card-settlement .value { font-size: 1.05rem; }
+            .entry {
+                grid-template-columns: 1fr 1fr auto;
+                grid-template-areas:
+                    "date   who    del"
+                    "cat    amount amount"
+                    "desc   desc   desc";
+                gap: 6px 10px;
+                padding: 14px;
+            }
+            .entry-date { grid-area: date; }
+            .entry-who { grid-area: who; text-align: right; }
+            .entry-cat { grid-area: cat; }
+            .entry-amount { grid-area: amount; text-align: right; }
+            .entry-desc { grid-area: desc; color: #555; font-size: 0.85rem; white-space: normal; }
+            .entry-del { grid-area: del; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div>
+            <div class="brand-mark">CARTHEON</div>
+            <div class="brand-sub">Partners Ledger</div>
+        </div>
+        <button class="settings-btn" id="settings-btn" aria-label="Settings">⚙</button>
+    </header>
+
+    <main class="main">
+        <!-- Summary -->
+        <section class="summary" aria-label="Summary">
+            <div class="card">
+                <span class="label" id="partner-a-label">Partner A</span>
+                <span class="value" id="partner-a-total">€0.00</span>
+            </div>
+            <div class="card">
+                <span class="label" id="partner-b-label">Partner B</span>
+                <span class="value" id="partner-b-total">€0.00</span>
+            </div>
+            <div class="card card-settlement">
+                <span class="label">Settlement</span>
+                <span class="value" id="settlement">Even</span>
+            </div>
+            <div class="card card-revenue">
+                <span class="label">Revenue (sales)</span>
+                <span class="value" id="revenue-total">€0.00</span>
+            </div>
+        </section>
+
+        <!-- Add entry -->
+        <section class="entry-form">
+            <h2>Add entry</h2>
+            <form id="entry-form">
+                <div class="row">
+                    <label>Date
+                        <input type="date" id="f-date" required>
+                    </label>
+                    <label>Who paid
+                        <select id="f-who" required>
+                            <option value="a">Partner A</option>
+                            <option value="b">Partner B</option>
+                            <option value="sale">Sale / Revenue</option>
+                        </select>
+                    </label>
+                    <label>Amount (€)
+                        <input type="number" id="f-amount" step="0.01" min="0" inputmode="decimal" required placeholder="0.00">
+                    </label>
+                </div>
+                <div class="row">
+                    <label>Category
+                        <select id="f-category">
+                            <option value="">—</option>
+                            <option>Inventory</option>
+                            <option>Packaging</option>
+                            <option>Marketing</option>
+                            <option>Shipping</option>
+                            <option>Website / domain</option>
+                            <option>Equipment</option>
+                            <option>Legal / admin</option>
+                            <option>Sale</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+                    <label class="flex-grow">Description (optional)
+                        <input type="text" id="f-desc" placeholder="e.g. 10 kraft mailer boxes from XYZ">
+                    </label>
+                </div>
+                <button type="submit">Add entry</button>
+            </form>
+        </section>
+
+        <!-- Entries -->
+        <section class="entries">
+            <h2>Entries</h2>
+            <div class="entries-list" id="entries-list"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        Private ledger · CARTHEON · data stored in your browser
+    </footer>
+
+    <!-- Settings modal -->
+    <div class="modal hidden" id="settings-modal" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <h3>Settings</h3>
+            <label>Partner A name
+                <input type="text" id="setting-a">
+            </label>
+            <label>Partner B name
+                <input type="text" id="setting-b">
+            </label>
+            <div class="modal-actions">
+                <button id="save-settings">Save</button>
+                <button id="close-settings" class="secondary">Close</button>
+            </div>
+            <hr>
+            <h4>Data — backup &amp; sync</h4>
+            <p style="font-size: 0.82rem; color: #666; margin-bottom: 14px; text-transform: none; letter-spacing: normal;">
+                Data is stored in this browser only. Export a JSON file to back up, email to your partner, or move devices. Import to restore or merge.
+            </p>
+            <div class="modal-actions">
+                <button id="export-json" class="secondary">Export JSON</button>
+                <button id="export-csv" class="secondary">Export CSV</button>
+                <button id="import-json" class="secondary">Import JSON</button>
+                <input type="file" id="import-file" accept="application/json" hidden>
+            </div>
+            <hr>
+            <h4>Danger zone</h4>
+            <div class="modal-actions">
+                <button id="clear-all" class="danger">Delete everything</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        const STORAGE_KEY  = 'cartheon_ledger_v1';
+        const SETTINGS_KEY = 'cartheon_ledger_settings_v1';
+
+        // ===== State =====
+        let entries  = loadEntries();
+        let settings = loadSettings();
+
+        function loadEntries() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+            catch (e) { return []; }
+        }
+        function saveEntries() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        }
+        function loadSettings() {
+            try {
+                const s = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+                return {
+                    partnerA: (s && s.partnerA) || 'Partner A',
+                    partnerB: (s && s.partnerB) || 'Partner B'
+                };
+            } catch (e) {
+                return { partnerA: 'Partner A', partnerB: 'Partner B' };
+            }
+        }
+        function saveSettings() {
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        }
+
+        // ===== Utils =====
+        function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+        function fmt(n) {
+            const v = Math.abs(Number(n) || 0);
+            return (n < 0 ? '-' : '') + '€' + v.toFixed(2);
+        }
+        function escapeHTML(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+                ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]
+            );
+        }
+
+        // ===== Render =====
+        function renderLabels() {
+            document.getElementById('partner-a-label').textContent = settings.partnerA;
+            document.getElementById('partner-b-label').textContent = settings.partnerB;
+            document.querySelector('#f-who option[value="a"]').textContent = settings.partnerA;
+            document.querySelector('#f-who option[value="b"]').textContent = settings.partnerB;
+        }
+
+        function renderSummary() {
+            const aTotal = entries.filter(e => e.who === 'a').reduce((s, e) => s + Number(e.amount), 0);
+            const bTotal = entries.filter(e => e.who === 'b').reduce((s, e) => s + Number(e.amount), 0);
+            const rev    = entries.filter(e => e.who === 'sale').reduce((s, e) => s + Number(e.amount), 0);
+            document.getElementById('partner-a-total').textContent = fmt(aTotal);
+            document.getElementById('partner-b-total').textContent = fmt(bTotal);
+            document.getElementById('revenue-total').textContent   = fmt(rev);
+
+            const diff = aTotal - bTotal;
+            const el = document.getElementById('settlement');
+            if (Math.abs(diff) < 0.01 && (aTotal + bTotal) === 0) {
+                el.textContent = 'No entries yet';
+                el.className = 'value';
+            } else if (Math.abs(diff) < 0.01) {
+                el.textContent = 'Even ✓';
+                el.className = 'value even';
+            } else if (diff > 0) {
+                el.innerHTML = escapeHTML(settings.partnerB) + ' owes<br>' + fmt(diff / 2);
+                el.className = 'value';
+            } else {
+                el.innerHTML = escapeHTML(settings.partnerA) + ' owes<br>' + fmt(-diff / 2);
+                el.className = 'value';
+            }
+        }
+
+        function renderEntries() {
+            const list = document.getElementById('entries-list');
+            if (!entries.length) {
+                list.innerHTML = '<p class="empty">No entries yet. Add your first above.</p>';
+                return;
+            }
+            const sorted = entries.slice().sort((a, b) => {
+                const d = b.date.localeCompare(a.date);
+                return d !== 0 ? d : (b.createdAt - a.createdAt);
+            });
+            list.innerHTML = sorted.map(e => {
+                const who = e.who === 'a' ? settings.partnerA
+                          : e.who === 'b' ? settings.partnerB
+                          : 'Sale';
+                const cls = e.who === 'sale' ? 'revenue' : 'contrib';
+                return '<div class="entry ' + cls + '">'
+                    + '<div class="entry-date">' + escapeHTML(e.date) + '</div>'
+                    + '<div class="entry-who">' + escapeHTML(who) + '</div>'
+                    + '<div class="entry-cat">' + escapeHTML(e.category || '—') + '</div>'
+                    + '<div class="entry-desc">' + escapeHTML(e.description || '') + '</div>'
+                    + '<div class="entry-amount">' + fmt(e.amount) + '</div>'
+                    + '<button class="entry-del" data-id="' + escapeHTML(e.id) + '" aria-label="Delete">×</button>'
+                    + '</div>';
+            }).join('');
+
+            list.querySelectorAll('.entry-del').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (!confirm('Delete this entry?')) return;
+                    entries = entries.filter(e => e.id !== btn.dataset.id);
+                    saveEntries();
+                    render();
+                });
+            });
+        }
+
+        function render() {
+            renderLabels();
+            renderSummary();
+            renderEntries();
+        }
+
+        // ===== Form =====
+        const form = document.getElementById('entry-form');
+        const dateEl = document.getElementById('f-date');
+        dateEl.value = new Date().toISOString().slice(0, 10);
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('f-amount').value);
+            if (!amount || amount <= 0) return;
+            const who = document.getElementById('f-who').value;
+            let category = document.getElementById('f-category').value;
+            if (who === 'sale' && !category) category = 'Sale';
+
+            entries.push({
+                id: uid(),
+                createdAt: Date.now(),
+                date: dateEl.value,
+                who: who,
+                amount: amount,
+                category: category,
+                description: document.getElementById('f-desc').value.trim()
+            });
+            saveEntries();
+            render();
+            form.reset();
+            dateEl.value = new Date().toISOString().slice(0, 10);
+        });
+
+        // ===== Settings modal =====
+        const modal = document.getElementById('settings-modal');
+        document.getElementById('settings-btn').addEventListener('click', () => {
+            document.getElementById('setting-a').value = settings.partnerA;
+            document.getElementById('setting-b').value = settings.partnerB;
+            modal.classList.remove('hidden');
+        });
+        document.getElementById('close-settings').addEventListener('click', () => modal.classList.add('hidden'));
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.add('hidden'); });
+
+        document.getElementById('save-settings').addEventListener('click', () => {
+            settings.partnerA = document.getElementById('setting-a').value.trim() || 'Partner A';
+            settings.partnerB = document.getElementById('setting-b').value.trim() || 'Partner B';
+            saveSettings();
+            render();
+            modal.classList.add('hidden');
+        });
+
+        // ===== Export / import =====
+        function downloadBlob(content, filename, type) {
+            const blob = new Blob([content], { type: type });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = filename;
+            document.body.appendChild(a); a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 500);
+        }
+
+        document.getElementById('export-json').addEventListener('click', () => {
+            const payload = {
+                version: 1,
+                exportedAt: new Date().toISOString(),
+                settings: settings,
+                entries: entries
+            };
+            const stamp = new Date().toISOString().slice(0, 10);
+            downloadBlob(JSON.stringify(payload, null, 2),
+                         'cartheon-ledger-' + stamp + '.json',
+                         'application/json');
+        });
+
+        document.getElementById('export-csv').addEventListener('click', () => {
+            const rows = [['Date', 'Who', 'Category', 'Description', 'Amount (EUR)']];
+            const sorted = entries.slice().sort((a, b) => a.date.localeCompare(b.date) || a.createdAt - b.createdAt);
+            sorted.forEach(e => {
+                const who = e.who === 'a' ? settings.partnerA
+                          : e.who === 'b' ? settings.partnerB
+                          : 'Sale';
+                rows.push([e.date, who, e.category || '', e.description || '', Number(e.amount).toFixed(2)]);
+            });
+            const csv = rows.map(r =>
+                r.map(c => '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"').join(',')
+            ).join('\n');
+            const stamp = new Date().toISOString().slice(0, 10);
+            downloadBlob(csv, 'cartheon-ledger-' + stamp + '.csv', 'text/csv;charset=utf-8');
+        });
+
+        document.getElementById('import-json').addEventListener('click', () => {
+            document.getElementById('import-file').click();
+        });
+
+        document.getElementById('import-file').addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (!Array.isArray(data.entries)) throw new Error('No entries[] in file');
+                    const choice = confirm(
+                        'Import ' + data.entries.length + ' entries.\n\n' +
+                        'OK = REPLACE all current data\n' +
+                        'Cancel = MERGE (skip duplicates by ID)'
+                    );
+                    if (choice) {
+                        entries = data.entries;
+                    } else {
+                        const existingIds = new Set(entries.map(e => e.id));
+                        data.entries.forEach(e => { if (!existingIds.has(e.id)) entries.push(e); });
+                    }
+                    if (data.settings) {
+                        // Only overwrite names if user chose replace
+                        if (choice) settings = Object.assign({}, settings, data.settings);
+                    }
+                    saveEntries();
+                    saveSettings();
+                    render();
+                } catch (err) {
+                    alert('Could not read file: ' + err.message);
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = ''; // reset so same file can be imported again
+        });
+
+        document.getElementById('clear-all').addEventListener('click', () => {
+            if (!confirm('Delete ALL entries and reset partner names?\n\nThis cannot be undone.')) return;
+            entries = [];
+            saveEntries();
+            settings = { partnerA: 'Partner A', partnerB: 'Partner B' };
+            saveSettings();
+            render();
+            modal.classList.add('hidden');
+        });
+
+        // ===== First run =====
+        render();
+    })();
+    </script>
+</body>
+</html>
